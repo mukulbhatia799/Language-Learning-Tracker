@@ -61,8 +61,11 @@ export function emitNotification(userId, payload) {
 export function emitChatMessage(fromId, toId, message) {
   if (!io) return;
   const room = roomKey(fromId, toId);
+
   io.to(room).emit("chat:message", message);
-  // Also nudge recipient via notification channel (lightweight)
+  io.to(`user:${toId}`).emit("chat:message", message);
+  io.to(`user:${fromId}`).emit("chat:message", message);
+
   io.to(`user:${toId}`).emit("notification:new", {
     _id: message._id,
     title: "New message",
@@ -71,3 +74,4 @@ export function emitChatMessage(fromId, toId, message) {
     createdAt: message.createdAt,
   });
 }
+

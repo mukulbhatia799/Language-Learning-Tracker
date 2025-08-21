@@ -196,7 +196,7 @@ function ManageOne() {
           <div className="font-semibold">{s.learner?.name} • {s.score}/{s.total}</div>
           <div className="text-xs text-slate-300">{new Date(s.createdAt).toLocaleString()}</div>
           <div className="mt-2 text-sm">Comment: {s.comment || '—'}</div>
-          <button className="btn mt-2" onClick={() => leaveComment(s._id)}>Add/Update Comment</button>
+          <button className="btn mt-2 bg-green-400 text-white-100" onClick={() => leaveComment(s._id)}>Add Remarks</button>
         </div>
       ))}
     </div>
